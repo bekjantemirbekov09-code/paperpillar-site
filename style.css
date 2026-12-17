@@ -1,0 +1,588 @@
+
+/* ОБЩИЕ НАСТРОЙКИ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #292e27;
+    font-family: 'Inter', Arial, sans-serif;
+}
+
+/* ОСНОВНОЙ ХОЛСТ */
+
+.canvas {
+    width: 100%;
+    max-width: 2048px;
+    aspect-ratio: 2 / 1;
+    position: relative;
+    margin: 0 auto;
+    overflow: hidden;
+    container-type: inline-size;
+
+    background:
+        radial-gradient(
+            ellipse at 91% 5%,
+            #a0aa8d 0%,
+            transparent 49%
+        ),
+        linear-gradient(
+            105deg,
+            #292d26 0%,
+            #424a39 47%,
+            #929d81 100%
+        );
+}
+
+/* ФОНОВЫЕ ЛИНИИ */
+
+.background-lines {
+    position: absolute;
+    width: 57%;
+    height: 180%;
+    left: 31%;
+    top: -42%;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    transform: rotate(28deg);
+    pointer-events: none;
+}
+
+.background-lines::before,
+.background-lines::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.065);
+    border-radius: 50%;
+}
+
+.background-lines::before {
+    inset: 22px;
+}
+
+.background-lines::after {
+    inset: 45px;
+}
+
+
+/* ЛЕВАЯ ЧАСТЬ */
+
+.intro {
+    position: absolute;
+    left: 10.55%;
+    top: 18.5%;
+    width: 35%;
+    color: white;
+    z-index: 2;
+}
+
+.intro h1 {
+    font-size: 4.05cqw;
+    font-weight: 600;
+    line-height: 1.18;
+    letter-spacing: -.16cqw;
+}
+
+.divider {
+    width: 84%;
+    height: 1px;
+    background: rgba(255,255,255,.25);
+    margin-top: 2.5cqw;
+    margin-bottom: 2.3cqw;
+}
+
+.description p {
+    color: #c5c7c0;
+    font-size: 1.5cqw;
+    font-weight: 400;
+    margin-bottom: 1.35cqw;
+}
+
+.brand {
+    position: absolute;
+    top: 27.7cqw;
+    display: flex;
+    align-items: center;
+    gap: .9cqw;
+    font-size: 2.05cqw;
+    font-weight: 700;
+}
+
+.brand-icon {
+    width: 18px;
+    height: 45px;
+    object-fit: contain;
+    display: block;
+}
+
+
+
+/* МОБИЛЬНЫЙ ЭКРАН */
+
+.mobile-screen {
+    position: absolute;
+    left: 37.3%;
+    top: 19.65%;
+    width: 8.15%;
+    height: 85%;
+    background: white;
+    padding: .7cqw;
+    z-index: 3;
+    overflow: hidden;
+    color: #111;
+}
+
+.mobile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .65cqw;
+    height: 3%;
+    margin-bottom: .8cqw;
+}
+
+.mobile-hero {
+    position: relative;
+    height: 39%;
+    border-radius: .9cqw;
+    overflow: hidden;
+    background: #a1ac8d;
+    color: white;
+}
+
+.mobile-hero-content {
+    position: absolute;
+    top: 6%;
+    left: 7%;
+    z-index: 2;
+}
+
+.mobile-hero h2 {
+    font-size: 1.35cqw;
+    line-height: .94;
+    font-weight: 400;
+    letter-spacing: -.05cqw;
+}
+
+.mobile-hero p {
+    font-size: .4cqw;
+    line-height: 1.4;
+    margin-top: .8cqw;
+}
+
+.mobile-hero button {
+    background: #080808;
+    color: white;
+    border: 0;
+    border-radius: 2cqw;
+    font-size: .36cqw;
+    padding: .55cqw 1.1cqw;
+    margin-top: .8cqw;
+}
+
+.mobile-hero img {
+    position: absolute;
+    width: 100%;
+    height: 49%;
+    bottom: 0;
+    left: 0;
+    object-fit: cover;
+}
+
+.mobile-categories {
+    display: flex;
+    gap: .25cqw;
+    height: 10.5%;
+    margin-top: .25cqw;
+}
+
+.mobile-category {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    border-radius: .65cqw;
+}
+
+.mobile-category img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mobile-category span {
+    position: absolute;
+    top: 5%;
+    left: 6%;
+    font-size: .55cqw;
+    line-height: 1;
+}
+
+.mobile-inspirations {
+    margin-top: 1cqw;
+}
+
+.mobile-inspirations h2 {
+    font-size: 1.55cqw;
+    font-weight: 400;
+    line-height: .95;
+    letter-spacing: -.06cqw;
+}
+
+.mobile-inspirations p {
+    font-size: .43cqw;
+    line-height: 1.4;
+    margin-top: .7cqw;
+}
+
+.mobile-inspirations button {
+    background: white;
+    border: 1px solid #999;
+    border-radius: 2cqw;
+    padding: .6cqw 1.1cqw;
+    font-size: .38cqw;
+    margin-top: .9cqw;
+}
+
+.mobile-trending {
+    margin-top: 1.3cqw;
+}
+
+.mobile-trending h3 {
+    font-size: .85cqw;
+    font-weight: 400;
+}
+
+.mobile-tags {
+    display: flex;
+    gap: .2cqw;
+    margin-top: .5cqw;
+}
+
+.mobile-tags span {
+    font-size: .35cqw;
+    padding: .45cqw;
+    border: 1px solid #ddd;
+    border-radius: 2cqw;
+}
+
+
+/* БОЛЬШОЙ ЭКРАН */
+
+.desktop-screen {
+    position: absolute;
+    left: 46.45%;
+    top: 9.15%;
+    width: 31.25%;
+    height: 90.85%;
+    background: #fff;
+    padding: 1.3cqw 1.35cqw;
+    overflow: hidden;
+    z-index: 4;
+    color: #111;
+}
+
+
+/* ВЕРХНЕЕ МЕНЮ */
+
+.top-menu {
+    display: flex;
+    justify-content: space-between;
+    font-size: .4cqw;
+    color: #777;
+    margin-bottom: 1.2cqw;
+}
+
+.top-menu div {
+    display: flex;
+    gap: .9cqw;
+}
+
+
+/* НАВИГАЦИЯ */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .65cqw;
+    height: 2.4cqw;
+    margin-bottom: .7cqw;
+    white-space: nowrap;
+}
+
+.shop-logo {
+    font-size: .7cqw;
+    font-weight: 800;
+}
+
+.search {
+    width: 23%;
+    height: 1.45cqw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 .5cqw;
+    border: 1px solid #e7e7e7;
+    border-radius: 2cqw;
+    font-size: .42cqw;
+    color: #999;
+}
+
+.navbar nav {
+    display: flex;
+    gap: .9cqw;
+    font-size: .43cqw;
+}
+
+.navbar-icons {
+    display: flex;
+    gap: .65cqw;
+    font-size: .85cqw;
+    color: #1a2543;
+}
+
+
+/* ГЛАВНЫЙ БАННЕР */
+
+.hero-section {
+    display: grid;
+    grid-template-columns: 2.7fr 1fr;
+    gap: .3cqw;
+    height: 20.3cqw;
+}
+
+.hero-main {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.15cqw;
+    background: #9ca989;
+}
+
+.hero-main > img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-text {
+    position: absolute;
+    top: 7%;
+    left: 7%;
+    z-index: 2;
+    color: white;
+}
+
+.hero-text h2 {
+    font-size: 2.05cqw;
+    line-height: .93;
+    font-weight: 400;
+    letter-spacing: -.1cqw;
+}
+
+.hero-text p {
+    font-size: .48cqw;
+    line-height: 1.4;
+    margin-top: .8cqw;
+}
+
+.hero-text button {
+    border: none;
+    background: #080808;
+    color: white;
+    border-radius: 2cqw;
+    font-size: .42cqw;
+    padding: .8cqw 1.8cqw;
+    margin-top: .9cqw;
+}
+
+
+/* БОКОВЫЕ КАРТОЧКИ */
+
+.hero-side {
+    display: flex;
+    flex-direction: column;
+    gap: .35cqw;
+}
+
+.side-card {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.1cqw;
+    background: #eee;
+}
+
+.side-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.side-card h3 {
+    position: absolute;
+    top: 6%;
+    left: 8%;
+    z-index: 2;
+    font-size: 1.05cqw;
+    font-weight: 400;
+    line-height: 1;
+}
+
+
+/* CASUAL INSPIRATIONS */
+
+.inspirations {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr 1fr;
+    gap: .35cqw;
+    height: 13.25cqw;
+    margin-top: .25cqw;
+}
+
+.inspiration-info {
+    padding-top: 2.1cqw;
+}
+
+.inspiration-info h2 {
+    font-size: 1.7cqw;
+    font-weight: 400;
+    line-height: .98;
+    letter-spacing: -.07cqw;
+}
+
+.inspiration-info p {
+    font-size: .47cqw;
+    line-height: 1.45;
+    color: #555;
+    margin-top: .8cqw;
+}
+
+.inspiration-info button {
+    border: 1px solid #999;
+    background: white;
+    border-radius: 2cqw;
+    font-size: .42cqw;
+    padding: .65cqw 1.4cqw;
+    margin-top: .9cqw;
+}
+
+.inspiration-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.15cqw;
+}
+
+.inspiration-card img {
+    width: 100%;
+    height: 80%;
+    object-fit: cover;
+}
+
+.inspiration-caption {
+    position: absolute;
+    bottom: 8%;
+    left: 7%;
+    color: white;
+    font-size: .9cqw;
+    line-height: 1;
+}
+
+.arrow {
+    position: absolute;
+    bottom: 6%;
+    right: 7%;
+    color: white;
+    font-size: 1.5cqw;
+}
+
+
+/* TRENDING */
+
+.trending {
+    margin-top: -20px;
+    border-top: -10px solid #eee;
+    padding-top: .8cqw;
+}
+
+.trending-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .7cqw;
+}
+
+.trending-header h3 {
+    font-size: .8cqw;
+    font-weight: 400;
+}
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: .35cqw;
+}
+
+.filters span {
+    border: 1px solid #e8e8e8;
+    border-radius: 2cqw;
+    padding: .55cqw .9cqw;
+    font-size: .4cqw;
+}
+
+.filters .active {
+    background: #111;
+    color: white;
+    border-color: #111;
+}
+
+
+/* КАРТОЧКИ ТОВАРОВ */
+
+.products {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.8fr;
+    gap: .35cqw;
+}
+
+.product-card {
+    position: relative;
+    height: 35px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #eee;
+}
+
+.product-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.favorite {
+    position: absolute;
+    right: .7cqw;
+    top: .6cqw;
+    z-index: 2;
+    width: 1.1cqw;
+    height: 1.1cqw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,.8);
+    color: #999;
+    font-size: .7cqw;
+}
+
+.favorite.red {
+    background: #fa5a63;
+    color: white;
+}
+
+
